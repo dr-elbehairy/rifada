@@ -58,3 +58,6 @@ export function Phone({ children }: { children: ReactNode }) {
 
 export const toneOfDensity = (d: number) => (d >= 4 ? "#b03a2e" : d >= 3 ? "#c08a12" : d >= 2 ? "#cd9f36" : "#1e7b4b");
 export const toneOfHeat = (h: number) => (h >= 45 ? "#b03a2e" : h >= 43.5 ? "#c08a12" : h >= 38 ? "#cd9f36" : "#1e7b4b");
+export const toneOfCold = (c: number) => (c <= 5 ? "#1f4e9c" : c <= 6.5 ? "#3a73c4" : c <= 10 ? "#6f9fd8" : "#1e7b4b");
+/** لون الإحساس الحراري حسب الموسم: الحرّ صيفًا والبرد شتاءً */
+export const toneOfFeels = (season: "summer" | "winter", v: number) => (season === "summer" ? toneOfHeat(v) : toneOfCold(v));

@@ -1,7 +1,7 @@
 "use client";
-import { GATES, GateId, TERMS, ZONES, ZoneId, fmtN } from "@/lib/config";
+import { GATES, GateId, Season, TERMS, ZONES, ZoneId, fmtN, wx } from "@/lib/config";
 import { LiveState } from "@/lib/engine";
-import { toneOfDensity, toneOfHeat } from "./ui";
+import { toneOfDensity, toneOfFeels } from "./ui";
 
 const CX = 440, CY = 235, RXo = 225, RYo = 170, RXi = 150, RYi = 105;
 const pt = (a: number, rx: number, ry: number) => [CX + rx * Math.cos((a * Math.PI) / 180), CY + ry * Math.sin((a * Math.PI) / 180)];
@@ -19,22 +19,22 @@ const GATE_POS: Record<GateId, number> = { G1: -150, G3: -24, G5: 158, G7: 62 };
 
 export default function StadiumMap({ L, highlightZone, highlightGate }: { L: LiveState; highlightZone?: ZoneId; highlightGate?: GateId }) {
   const trig = new Set(L.triggers.map((x) => x.scope));
-  const fz = L.minute.zone.FZ.hi;
+  const fz = L.minute.zone.FZ.hi, season: Season = L.season, W = wx(season);
   return (
     <svg viewBox="0 0 700 500" className="w-full h-auto" role="img" aria-label="خريطة الملعب وساحة المشجعين">
       <defs>
         <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none" /><line x1="0" y1="0" x2="0" y2="8" stroke="#fff" strokeWidth="2.2" opacity=".55" /></pattern>
       </defs>
       {/* ساحة المشجعين */}
-      <rect x="18" y="95" width="150" height="280" rx="14" fill={toneOfHeat(fz)} opacity=".88" stroke={highlightZone === "FZ" ? "#1c2a5d" : "#fff"} strokeWidth={highlightZone === "FZ" ? 4 : 2} />
+      <rect x="18" y="95" width="150" height="280" rx="14" fill={toneOfFeels(season, fz)} opacity=".88" stroke={highlightZone === "FZ" ? "#1c2a5d" : "#fff"} strokeWidth={highlightZone === "FZ" ? 4 : 2} />
       {trig.has("FZ") && <rect x="18" y="95" width="150" height="280" rx="14" fill="url(#hatch)" />}
       <text x="93" y="200" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700">ساحة المشجعين</text>
       <text x="93" y="222" textAnchor="middle" fill="#fff" fontSize="12">مكشوفة · {fmtN(ZONES[0].policies)} وثيقة</text>
       <text x="93" y="258" textAnchor="middle" fill="#fff" fontSize="26" fontWeight="700" style={{ direction: "ltr" }}>{fz.toFixed(1)}°</text>
-      <text x="93" y="278" textAnchor="middle" fill="#fff" fontSize="11">الحرارة الظاهرة (حساس الموقع)</text>
+      <text x="93" y="278" textAnchor="middle" fill="#fff" fontSize="11">{W.metric} (حساس الموقع)</text>
       {trig.has("FZ") && <text x="93" y="318" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">✓ تحقق المؤشر</text>}
-      {trig.has("FZ") && <text x="93" y="338" textAnchor="middle" fill="#fff" fontSize="12">صُرف التعويض</text>}
-      {!trig.has("FZ") && L.heatRun.FZ > 0 && <text x="93" y="318" textAnchor="middle" fill="#fff" fontSize="12.5" fontWeight="600" style={{ direction: "rtl" }}>نافذة الحرارة: {Math.min(L.heatRun.FZ, TERMS.heat.minutes)} / {TERMS.heat.minutes} د</text>}
+      {trig.has("FZ") && <text x="93" y="338" textAnchor="middle" fill="#fff" fontSize="12">صرفت شركة التأمين</text>}
+      {!trig.has("FZ") && L.wxRun.FZ > 0 && <text x="93" y="318" textAnchor="middle" fill="#fff" fontSize="12.5" fontWeight="600" style={{ direction: "rtl" }}>نافذة {season === "summer" ? "الحرّ" : "البرد"}: {Math.min(L.wxRun.FZ, W.minutes)} / {W.minutes} د</text>}
       {/* الملعب */}
       <ellipse cx={CX} cy={CY} rx={RXo + 8} ry={RYo + 8} fill="#eef0f5" />
       {STANDS.map((s) => {

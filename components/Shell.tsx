@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { EVENT } from "@/lib/config";
-import { useSim } from "@/lib/store";
+import { STORE_KEY, useSim } from "@/lib/store";
 
 const NAV = [
   { href: "/", label: "الرئيسية" },
@@ -14,6 +14,7 @@ const NAV = [
   { href: "/pricing/", label: "التسعير الاكتواري" },
   { href: "/report/", label: "تقرير الفعالية" },
   { href: "/methodology/", label: "المنهجية" },
+  { href: "/sources/", label: "المصادر والخصوصية" },
 ];
 
 /** يحرّك ساعة المحاكاة عند التشغيل ويستعيد الحالة من الجلسة */
@@ -30,7 +31,7 @@ function SimDriver() {
           const dt = (ts - last.current) / 1000;
           const nt = s.t + dt * s.speed;
           if (nt >= EVENT.simEnd) { s.setT(EVENT.simEnd); s.pause(); } else useSim.setState({ t: nt });
-          if (Math.floor(nt) !== Math.floor(s.t)) { try { const raw = sessionStorage.getItem("rifada-demo-v1"); const v = raw ? JSON.parse(raw) : {}; sessionStorage.setItem("rifada-demo-v1", JSON.stringify({ ...v, t: nt })); } catch { /* تجاهل */ } }
+          if (Math.floor(nt) !== Math.floor(s.t)) { try { const raw = sessionStorage.getItem(STORE_KEY); const v = raw ? JSON.parse(raw) : {}; sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...v, t: nt })); } catch { /* تجاهل */ } }
         }
         last.current = ts;
       } else last.current = null;
@@ -74,7 +75,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="no-print border-t border-line mt-10">
         <div className="mx-auto max-w-[1400px] px-4 py-5 text-[12px] text-muted flex flex-wrap gap-x-6 gap-y-1 justify-between">
-          <span>نموذج أولي للعرض ضمن برمجان التأمين 2026 — هيئة التأمين · منظومة الابتكار. البيانات اصطناعية والسيناريو افتراضي؛ لا وثائق أو مدفوعات حقيقية.</span>
+          <span>نموذج أولي للعرض ضمن برمجان التأمين 2026 — هيئة التأمين · منظومة الابتكار. البيانات اصطناعية والسيناريو افتراضي؛ لا وثائق أو مدفوعات حقيقية. المعوِّض في التشغيل الفعلي شركة تأمين مرخّصة.</span>
           <span>فيديو مختبر الرؤية: Wikimedia Commons (CC BY-SA 4.0 / CC BY 3.0)</span>
         </div>
       </footer>

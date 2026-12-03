@@ -41,6 +41,13 @@ export function heatIndexC(tc: number, rh: number): number {
   return ((h - 32) * 5) / 9;
 }
 
+/** البرودة المحسوسة (تبريد الرياح) — معادلة JAG/TI المعتمدة لدى الأرصاد الكندية والأمريكية؛ الرياح بالكم/س؛ تُطبَّق عند ≤ 10° ورياح > 4.8 */
+export function windChillC(tc: number, kmh: number): number {
+  if (tc > 10 || kmh <= 4.8) return tc;
+  const v = Math.pow(kmh, 0.16);
+  return 13.12 + 0.6215 * tc - 11.37 * v + 0.3965 * tc * v;
+}
+
 // ---- SHA-256 (متزامن، UTF-8) لسجل التدقيق المتسلسل
 const K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,

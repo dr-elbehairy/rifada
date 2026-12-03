@@ -1,12 +1,12 @@
 "use client";
-import { EVENT, SCENARIOS, ScenarioId, fmtT } from "@/lib/config";
+import { EVENT, SCENARIOS, ScenarioId, Season, fmtT } from "@/lib/config";
 import { KEY_MOMENTS } from "@/lib/engine";
 import { useSim } from "@/lib/store";
 
 /** شريط التحكم بالمحاكاة: الساعة، التشغيل، السرعة، الانتقال للحظات المفتاحية، السيناريو */
 export default function SimBar({ compact = false }: { compact?: boolean }) {
-  const { t, playing, speed, scenario, play, pause, setSpeed, setT, setScenario, reset } = useSim();
-  const moments = KEY_MOMENTS(scenario);
+  const { t, playing, speed, scenario, season, play, pause, setSpeed, setT, setScenario, setSeason, reset } = useSim();
+  const moments = KEY_MOMENTS(scenario, season);
   return (
     <div className="no-print card px-4 py-3 bg-[#fbfaf6]">
       <div className="flex flex-wrap items-center gap-3">
@@ -21,6 +21,11 @@ export default function SimBar({ compact = false }: { compact?: boolean }) {
             <option value={1}>دقيقة/ثانية</option><option value={3}>3 دقائق/ثانية</option><option value={6}>6 دقائق/ثانية</option><option value={15}>15 دقيقة/ثانية</option><option value={30}>30 دقيقة/ثانية</option>
           </select>
         </label>
+        <div className="flex items-center gap-1 rounded-lg border border-line p-0.5 bg-white" title="رِفادة تعمل طوال العام: الحرّ صيفًا والبرد شتاءً">
+          {(["summer", "winter"] as Season[]).map((s) => (
+            <button key={s} onClick={() => setSeason(s)} className={`px-3 py-1.5 rounded-md text-[12.5px] font-semibold ${season === s ? (s === "summer" ? "bg-[#b03a2e] text-white" : "bg-[#1f4e9c] text-white") : "text-ink"}`}>{s === "summer" ? "☀ صيف · الرياض" : "❄ شتاء · تبوك"}</button>
+          ))}
+        </div>
         {!compact && (
           <div className="flex items-center gap-1 rounded-lg border border-line p-0.5 bg-white">
             {(["A", "B"] as ScenarioId[]).map((s) => (
