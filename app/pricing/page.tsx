@@ -20,7 +20,7 @@ export default function Pricing() {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-6">
-      <PageHead kicker="الطبقة الاكتوارية — مطابقة لملف الحسابات الاكتوارية" title="التسعير البارامتري ومحاكاة الموسم"
+      <PageHead kicker="طبقة التسعير — مطابقة لملف حسابات التسعير والمخاطر" title="التسعير البارامتري ومحاكاة الموسم"
         sub="قسط الحماية = ⌈ Σ (احتمال المؤشر × نسبة المتأثرين × المبلغ الثابت) ÷ نسبة الخسارة المستهدفة ⌉ بحد أدنى 3 ريالات، ثم يُضاف مكوّن البيانات منفصلًا. غيّر الافتراضات ويُعاد الحساب فورًا، ومعه محاكاة مونت كارلو لـ 20,000 موسم." />
       <div className="flex flex-wrap gap-1 rounded-lg border border-line p-0.5 bg-white w-fit mb-4">
         {(Object.keys(PROFILES) as ProfileId[]).map((k) => (

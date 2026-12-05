@@ -159,7 +159,7 @@ export default function Buy() {
               </ol>
             )}
           </Card>
-          <Card title={`لماذا ${premiumFor(season, true).total} ريالات للساحة و${premiumFor(season, false).total} للمدرجات؟`} sub="مطابق لملف الحسابات الاكتوارية">
+          <Card title={`لماذا ${premiumFor(season, true).total} ريالات للساحة و${premiumFor(season, false).total} للمدرجات؟`} sub="مطابق لملف حسابات التسعير والمخاطر">
             <p className="text-[13px] leading-relaxed">القسط الصافي = Σ احتمال × نسبة المتأثرين × المبلغ؛ ثم يُقسم على نسبة الخسارة المستهدفة 62.5% (رسم رِفادة 20%، ربح ورأس مال 10%، إعادة تأمين 7.5%) ويُقرَّب لأعلى ريال بحد أدنى 3. {season === "summer" ? "الساحة المكشوفة صيفًا: 4.975 × 1.6 = 7.96 → 8" : "الساحة المكشوفة شتاءً: 3.55 × 1.6 = 5.68 → 6"}، والمدرج {season === "summer" ? "المبرّد" : "المُدفَّأ"} غير معرّض للمؤشر الجوي: 2.20 → 3. ثم يُضاف <b>مكوّن البيانات (ريال تقديري)</b> تُحدَّد قيمته بالاتفاق مع الجهات.</p>
             <Link href="/pricing/" className="inline-block mt-2 text-navy font-semibold text-[13px] underline">افتح نموذج التسعير</Link>
           </Card>

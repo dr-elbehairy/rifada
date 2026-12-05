@@ -11,7 +11,7 @@ const NAV = [
   { href: "/policy/", label: "وثيقتي" },
   { href: "/control/", label: "غرفة المخاطر" },
   { href: "/cv/", label: "مختبر الرؤية" },
-  { href: "/pricing/", label: "التسعير الاكتواري" },
+  { href: "/pricing/", label: "التسعير الفني" },
   { href: "/report/", label: "تقرير الفعالية" },
   { href: "/methodology/", label: "المنهجية" },
   { href: "/sources/", label: "المصادر والخصوصية" },

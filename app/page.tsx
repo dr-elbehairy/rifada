@@ -48,7 +48,7 @@ export default function Home() {
 
         <div className="grid lg:grid-cols-3 gap-4 mt-8">
           <Link href="/cv/" className="card p-5 block hover:shadow-md"><div className="font-bold text-navy">مختبر الرؤية الحاسوبية</div><p className="text-[13px] text-muted mt-1">مخرجات فعلية لنموذج YOLOv8 باستدلال مُجزّأ على فيديو حشد مرخّص، مع الحدود المعلنة وخطة معالجتها.</p></Link>
-          <Link href="/pricing/" className="card p-5 block hover:shadow-md"><div className="font-bold text-navy">التسعير الاكتواري</div><p className="text-[13px] text-muted mt-1">قسط صيفي وشتوي ومغلق، تحميلات 20/10/7.5، مكوّن بيانات منفصل، ومحاكاة مونت كارلو لـ 20,000 موسم.</p></Link>
+          <Link href="/pricing/" className="card p-5 block hover:shadow-md"><div className="font-bold text-navy">التسعير الفني</div><p className="text-[13px] text-muted mt-1">قسط صيفي وشتوي ومغلق، تحميلات 20/10/7.5، مكوّن بيانات منفصل، ومحاكاة مونت كارلو لـ 20,000 موسم.</p></Link>
           <Link href="/sources/" className="card p-5 block hover:shadow-md"><div className="font-bold text-navy">المصادر والخصوصية</div><p className="text-[13px] text-muted mt-1">من أين تأتي بيانات كل مؤشر، والمعالجة الطرفية للكاميرات، ومكوّن البيانات، وإشعار الخصوصية.</p></Link>
           <Link href="/methodology/" className="card p-5 block hover:shadow-md"><div className="font-bold text-navy">المنهجية والشفافية</div><p className="text-[13px] text-muted mt-1">ما الحقيقي وما المحاكى في هذا النموذج، وقواعد المصدرين، والحوكمة والخصوصية، والبنية المستهدفة.</p></Link>
         </div>

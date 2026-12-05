@@ -67,7 +67,7 @@ export function wx(s: Season) {
     : { type: "cold" as const, name: "البرد الشديد", metric: "البرودة المحسوسة", icon: "❄", cmp: "≤", ...TERMS.cold, hit: (v: number) => v <= TERMS.cold.threshold, near: (v: number) => v <= TERMS.cold.threshold + 1.5 };
 }
 
-/** التسعير v2 (مطابق لملف الحسابات الاكتوارية): قسط حماية حسب الموسم والتعرض + مكوّن بيانات تقديري */
+/** التسعير v2 (مطابق لملف حسابات التسعير والمخاطر): قسط حماية حسب الموسم والتعرض + مكوّن بيانات تقديري */
 export const LOADS = { expense: 0.2, profit: 0.1, reins: 0.075 }; // رسم رِفادة، ربح ورأس مال، إعادة تأمين → نسبة خسارة مستهدفة 62.5%
 export const DATA_COMPONENT = 1; // ريال — تقدير تخطيطي؛ تُحدَّد قيمة مشاركة البيانات بالاتفاق مع الجهات وتُضاف ضمن الوثيقة
 export const PROTECTION: Record<Season, { outdoor: number; covered: number }> = { summer: { outdoor: 8, covered: 3 }, winter: { outdoor: 6, covered: 3 } };
